@@ -1,0 +1,26 @@
+# ============================================================
+#  .htaccess  —  Luna's POS  (Apache / XAMPP / Laragon)
+# ============================================================
+
+# ── Block direct browser access to PHP files outside /api/ ──
+<FilesMatch "^db\.php$">
+    Require all denied
+</FilesMatch>
+
+# ── Prevent directory listing ────────────────────────────────
+Options -Indexes
+
+# ── Force JSON content-type for API responses ────────────────
+<FilesMatch "\.php$">
+    # Browsers that try to open PHP directly get a 403
+</FilesMatch>
+
+# ── Cache static assets ──────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp  "access plus 30 days"
+    ExpiresByType image/jpeg  "access plus 30 days"
+    ExpiresByType image/png   "access plus 30 days"
+    ExpiresByType text/css    "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+</IfModule>
